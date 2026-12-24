@@ -1,20 +1,22 @@
 # orb — релизы для Android
 
 Публичный репозиторий с готовыми сборками приложения **orb**
-(`com.safechat.app`). Исходный код приложения приватный; здесь лежат только
+(`com.orb.app`). Исходный код приложения приватный; здесь лежат только
 бинарники релизов.
 
 Приложение распространяется напрямую в виде APK, вне Google Play.
+Веб-версия и инструкции по установке: <https://orb-mega-go-landing.web.app>
+(сам веб-чат: <https://orb-mega-go.web.app>).
 
 ## Последняя версия
 
 - Страница релизов: <https://github.com/darqus/orb-releases/releases/latest>
 - Прямая ссылка на APK:
-  <https://github.com/darqus/orb-releases/releases/latest/download/safe-chat.apk>
+  <https://github.com/darqus/orb-releases/releases/latest/download/orb.apk>
 
 ## Установка
 
-1. Скачайте `safe-chat.apk` из последнего релиза.
+1. Скачайте `orb.apk` из последнего релиза.
 2. Разрешите установку из этого источника (Android 8+).
 3. Откройте файл и подтвердите установку.
 
@@ -22,13 +24,19 @@
 Удалять приложение нужно только если сменился ключ подписи — Android в этом
 случае откажет с `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
 
+Ранние сборки с пакетом `com.safechat.app` Android считает другим
+приложением: `com.orb.app` нужно один раз поставить вручную (рядом появится
+второе приложение), затем удалить старую. Дальнейшие обновления ставятся
+поверх.
+
 ## Проверка файла
 
 Каждый релиз подписан одним и тем же release-keystore. Размер и SHA-256 APK
-указаны в описании релиза и в манифесте обновлений приложения.
+указаны в описании релиза и в манифесте обновлений приложения
+(<https://orb-mega-go.web.app/updates/android.json>).
 
 ```bash
-sha256sum safe-chat.apk
+sha256sum orb.apk
 ```
 
 Отпечаток сертификата подписи (SHA-256):
@@ -38,7 +46,7 @@ sha256sum safe-chat.apk
 ```
 
 ```bash
-apksigner verify --print-certs safe-chat.apk
+apksigner verify --print-certs orb.apk
 ```
 
 ## Что здесь нет
