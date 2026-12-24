@@ -1,0 +1,40 @@
+name: Upload sourcemaps to Sentry
+run-name: sourcemaps ${{ inputs.asset }}
+on:
+  workflow_dispatch:
+    inputs:
+      asset:
+        description: Archive asset on the sourcemaps release
+        required: true
+        type: string
+      release:
+        description: Sentry release name (version+commit)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ASSET: ${{ inputs.asset }}
+      RELEASE: ${{ inputs.release }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_URL: https://de.sentry.io
+      SENTRY_ORG: orb-6j
+      SENTRY_PROJECT: orb
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Download sourcemap bundle
+        run: gh release download sourcemaps --repo "$GITHUB_REPOSITORY" -p "$ASSET" -D bundle --clobber
+      - name: Extract sourcemap bundle
+        run: |
+          mkdir -p maps
+          tar -xzf "bundle/$ASSET" -C maps
+      - name: Upload to Sentry EU
+        run: npx --yes @sentry/cli@4.9.0 sourcemaps upload "$SENTRY_ORG/$SENTRY_PROJECT" --release "$RELEASE" maps
